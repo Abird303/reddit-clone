@@ -5,6 +5,7 @@ import Header from "../components/Header";
 import { ApolloProvider } from "@apollo/client";
 import client from "../apollo-client";
 import { Toaster } from "react-hot-toast";
+import { Analytics } from "@vercel/analytics/react";
 function MyApp({ Component, pageProps: { session, ...pageProps } }: AppProps) {
   return (
     <ApolloProvider client={client}>
@@ -14,6 +15,7 @@ function MyApp({ Component, pageProps: { session, ...pageProps } }: AppProps) {
           <Header />
           <Component {...pageProps} />
         </div>
+        <Analytics />
       </SessionProvider>
     </ApolloProvider>
   );
